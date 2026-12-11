@@ -357,7 +357,11 @@ deleteButton.addEventListener("click", async () => {
 });
 
 actionCell.appendChild(deleteButton);
+actionCell.appendChild(deleteButton);
 
+row.appendChild(actionCell); // ADD THIS LINE
+
+reportsTable.appendChild(row);
 reportsTable.appendChild(row);
         });
     }
