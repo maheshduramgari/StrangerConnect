@@ -371,7 +371,12 @@ reportsTable.appendChild(row);
 
         document.getElementById("totalBans").textContent =
             data.totalBans;
+document.getElementById("totalBans").textContent =
+    data.totalBans;
 
+bansTable.replaceChildren(); // ADD THIS LINE
+
+data.bans.forEach(ban => {
         data.bans.forEach(ban => {
             const row = document.createElement("tr");
 
