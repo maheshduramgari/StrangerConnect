@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StrangerConnect</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Stranger<span>Connect</span></h1>
+        <p>Meet strangers. Make new friends.</p>
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <h2>Talk to Someone New!</h2>
+
+            <p>
+                Connect with random people around the world.
+                Start a conversation today.
+            </p>
+
+            <div class="buttons">
+                <button id="startBtn">Start Chat</button>
+                <button id="nextBtn" disabled>Next Stranger</button>
+            </div>
+
+            <p id="status">Welcome to StrangerConnect!</p>
+            <div class="chat-box">
+    <h3>Live Chat</h3>
+
+    <div id="messages">
+        <p>Welcome! Start chatting here.</p>
+    </div>
+
+    <div class="chat-input">
+        <input
+            type="text"
+            id="messageInput"
+            placeholder="Type your message..."
+        >
+        <button id="sendBtn">Send</button>
+    </div>
+</div>
+
+        </section>
+
+    </main>
+
+<div class="video-container">
+
+    <h3>Video Chat</h3>
+
+    <div class="video-grid">
+
+        <div>
+            <p>Your Camera</p>
+            <video id="localVideo" autoplay muted playsinline></video>
+        </div>
+
+        <div>
+            <p>Stranger Camera</p>
+            <video id="remoteVideo" autoplay playsinline></video>
+        </div>
+
+    </div>
+
+ 
+</div>
+
+<div class="video-container">
+
+    <h3>Video Chat</h3>
+
+    <div class="video-grid">
+
+        <div>
+            <p>Your Camera</p>
+            <video id="localVideo" autoplay muted playsinline></video>
+        </div>
+
+        <div>
+            <p>Stranger Camera</p>
+            <video id="remoteVideo" autoplay playsinline></video>
+        </div>
+
+    </div>
+
+<div class="video-buttons">
+    <button id="cameraBtn">Camera ON</button>
+    <button id="micBtn">Mic ON</button>
+    <button id="endCallBtn">End Call</button>
+    <button id="reportBtn">Report User</button>
+    <button id="blockBtn">Block User</button>
+</div>
+
+</div>
+
+<button id="blockBtn">Block User</button>
+    <footer>
+        <p>18+ only | Respect everyone | Stay safe online</p>
+    </footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

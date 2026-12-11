@@ -1,0 +1,222 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1020;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 35px;
+}
+
+header h1 span {
+    color: #9b83ff;
+}
+
+header p {
+    color: #aaaec4;
+    margin-top: 12px;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 65vh;
+    padding: 20px;
+}
+
+.hero {
+    background: #171f35;
+    border: 1px solid #303a55;
+    border-radius: 20px;
+    padding: 60px 30px;
+    max-width: 650px;
+    width: 100%;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #b5bad0;
+    line-height: 1.7;
+}
+
+.buttons {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 10px;
+    background: #7959ed;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #987fff;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#status {
+    margin-top: 30px;
+    color: #a995ff;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #8e96ac;
+}
+
+@media(max-width: 600px) {
+    .hero {
+        padding: 40px 20px;
+    }
+
+    .hero h2 {
+        font-size: 25px;
+    }
+}
+
+/* CHAT BOX DESIGN */
+
+.chat-box {
+    background: #171f35;
+    border: 1px solid #303a55;
+    border-radius: 15px;
+    padding: 20px;
+    max-width: 600px;
+    margin: 30px auto;
+    text-align: left;
+}
+
+.chat-box h3 {
+    color: #a995ff;
+    margin-bottom: 15px;
+}
+
+#messages {
+    background: #0b1020;
+    border-radius: 10px;
+    padding: 15px;
+    height: 200px;
+    overflow-y: auto;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #555;
+    background: #0b1020;
+    color: white;
+    font-size: 15px;
+}
+
+.chat-input button {
+    background: #7959ed;
+    color: white;
+}
+/* Video Chat Design */
+
+.video-container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.video-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.video-grid video {
+    width: 100%;
+    max-width: 400px;
+    height: 250px;
+    background: #222;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.video-buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.video-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+td button {
+    margin-right: 8px;
+}td button {
+    display: inline-block;
+    margin: 5px 8px 5px 0;
+    padding: 10px 14px;
+    white-space: nowrap;
+}
+
+.ban-btn {
+    background: #dc2626;
+    color: white;
+    border: 2px solid #f87171;
+}
+
+.ban-btn:hover {
+    background: #b91c1c;
+}
+.delete-btn {
+    background: #7f1d1d;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #991b1b;
+}
