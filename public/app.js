@@ -507,6 +507,7 @@ socket.on("call-ended", function () {
         "Stranger ended the video call. Text chat is still available.";
 });
 
+
 // Report User
 if (reportBtn) {
     reportBtn.addEventListener("click", function () {
@@ -516,12 +517,26 @@ if (reportBtn) {
         }
 
         const reason = prompt(
-            "Why are you reporting this user?\n\n1. Harassment\n2. Inappropriate behaviour\n3. Spam\n4. Other"
+            "Why are you reporting this user?\n\n1. Harassment\n2. Inappropriate behaviour\n3. Spam\n4. Other\n\nEnter number (1-4):"
         );
 
-        if (reason && reason.trim()) {
-            socket.emit("report-user", reason.trim());
+        if (reason === null) return;
+
+        const reasons = {
+            "1": "Harassment",
+            "2": "Inappropriate behaviour",
+            "3": "Spam",
+            "4": "Other"
+        };
+
+        const selectedReason = reasons[reason.trim()];
+
+        if (!selectedReason) {
+            alert("Invalid choice. Please enter a number from 1 to 4.");
+            return;
         }
+
+        socket.emit("report-user", selectedReason);
     });
 }
 

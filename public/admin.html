@@ -196,16 +196,22 @@
 
         document.getElementById("totalReports").textContent =
             data.totalReports;
-
+const reasonLabels = {
+    "1": "Harassment",
+    "2": "Inappropriate behaviour",
+    "3": "Spam",
+    "4": "Other"
+};
         data.reports.forEach(report => {
             const row = document.createElement("tr");
-
+const displayReason =
+    reasonLabels[String(report.reason)] || report.reason || "-";
             const userId = report.reportedUserId || "";
 
             const values = [
                 userId || "Old report - No browser ID",
                 report.reportedByUserId || "-",
-                report.reason,
+                displayReason,
                 new Date(report.createdAt).toLocaleString(),
                 report.status || "Pending"
             ];
@@ -220,10 +226,13 @@
 
             // Report status button
             const statusButton = document.createElement("button");
-
             const currentStatus = report.status || "Pending";
 
-           
+            statusButton.textContent =
+                currentStatus === "Pending"
+                    ? "Mark Reviewed"
+                    : "Mark Pending";
+
             statusButton.addEventListener("click", async () => {
                 try {
                     statusButton.disabled = true;
@@ -257,13 +266,6 @@
 
             actionCell.appendChild(statusButton);
 
-           statusButton.textContent =
-                currentStatus === "Pending"
-                    ? "Mark Reviewed"
-                    : "Mark Pending";
-
-            
-
             // Ban button
             const banButton = document.createElement("button");
             banButton.textContent = "Ban User";
@@ -279,12 +281,12 @@
             banButton.addEventListener("click", async () => {
                 if (!userId) return;
 
-         const reason = prompt(
-    "You are banning this browser ID:\n" +
-    userId +
-    "\n\nEnter the reason for banning this user:",
-    report.reason || "Violation of community rules"
-);
+                const reason = prompt(
+                    "You are banning this browser ID:\n" +
+                    userId +
+                    "\n\nEnter the reason for banning this user:",
+                    report.reason || "Violation of community rules"
+                );
 
                 if (reason === null) return;
 
@@ -313,70 +315,64 @@
                 }
             });
 
-           
-actionCell.appendChild(banButton);
+            actionCell.appendChild(banButton);
 
-// Delete Report button
-const deleteButton = document.createElement("button");
-deleteButton.textContent = "Delete Report";
-deleteButton.className = "delete-btn";
-deleteButton.type = "button";
+            // Delete Report button
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete Report";
+            deleteButton.className = "delete-btn";
+            deleteButton.type = "button";
 
-// Only reviewed reports can be deleted
-if (currentStatus !== "Reviewed") {
-    deleteButton.disabled = true;
-    deleteButton.title = "Only reviewed reports can be deleted.";
-}
-
-deleteButton.addEventListener("click", async () => {
-    if (currentStatus !== "Reviewed") return;
-
-    const confirmed = confirm(
-        "Are you sure you want to permanently delete this reviewed report?"
-    );
-
-    if (!confirmed) return;
-
-    try {
-        deleteButton.disabled = true;
-
-        await apiRequest(
-            `/api/admin/reports/${encodeURIComponent(report._id)}`,
-            {
-                method: "DELETE"
+            if (currentStatus !== "Reviewed") {
+                deleteButton.disabled = true;
+                deleteButton.title =
+                    "Only reviewed reports can be deleted.";
             }
-        );
 
-        showMessage("Report deleted successfully!");
-        await loadReports();
+            deleteButton.addEventListener("click", async () => {
+                if (currentStatus !== "Reviewed") return;
 
-    } catch (error) {
-        showMessage(error.message, "error");
-        deleteButton.disabled = false;
-    }
-});
+                const confirmed = confirm(
+                    "Are you sure you want to permanently delete this reviewed report?"
+                );
 
-actionCell.appendChild(deleteButton);
-actionCell.appendChild(deleteButton);
+                if (!confirmed) return;
 
-row.appendChild(actionCell); // ADD THIS LINE
+                try {
+                    deleteButton.disabled = true;
 
-reportsTable.appendChild(row);
-reportsTable.appendChild(row);
+                    await apiRequest(
+                        `/api/admin/reports/${encodeURIComponent(report._id)}`,
+                        {
+                            method: "DELETE"
+                        }
+                    );
+
+                    showMessage("Report deleted successfully!");
+                    await loadReports();
+
+                } catch (error) {
+                    showMessage(error.message, "error");
+                    deleteButton.disabled = false;
+                }
+            });
+
+            actionCell.appendChild(deleteButton);
+
+            row.appendChild(actionCell);
+            reportsTable.appendChild(row);
         });
     }
 
+    // Load banned users
     async function loadBans() {
-    const data = await apiRequest("/api/admin/bans");
+        const data = await apiRequest("/api/admin/bans");
 
         document.getElementById("totalBans").textContent =
             data.totalBans;
-document.getElementById("totalBans").textContent =
-    data.totalBans;
 
-bansTable.replaceChildren(); // ADD THIS LINE
+        bansTable.replaceChildren();
 
-data.bans.forEach(ban => {
         data.bans.forEach(ban => {
             const row = document.createElement("tr");
 
@@ -434,6 +430,7 @@ data.bans.forEach(ban => {
         dashboard.classList.remove("hidden");
     }
 
+    // Admin login
     loginForm.addEventListener("submit", async function(event) {
         event.preventDefault();
 
@@ -466,6 +463,7 @@ data.bans.forEach(ban => {
         }
     });
 
+    // Refresh reports
     document.getElementById("refreshBtn").addEventListener(
         "click", async () => {
             try {
@@ -477,6 +475,7 @@ data.bans.forEach(ban => {
         }
     );
 
+    // Refresh bans
     document.getElementById("refreshBansBtn").addEventListener(
         "click", async () => {
             try {
@@ -488,6 +487,7 @@ data.bans.forEach(ban => {
         }
     );
 
+    // Logout
     document.getElementById("logoutBtn").addEventListener(
         "click", async () => {
             try {
